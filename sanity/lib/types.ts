@@ -155,3 +155,16 @@ export type BlogPost = BlogPostSummary & {
   metaTitle?: string
   metaDescription?: string
 }
+
+/** A standalone page at /<slug>, made in Studio or by the hub. */
+export type SitePage = {
+  title: string
+  slug: {current: string}
+  intro?: string
+  body?: PortableTextBlock[]
+  ctaLabel?: string
+  ctaHref?: string
+  metaTitle?: string
+  metaDescription?: string
+  _updatedAt?: string
+}

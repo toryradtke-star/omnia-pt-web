@@ -16,8 +16,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     tags: ["blogPost"],
   });
 
+  const pages = await sanityFetch<{slug: string; updatedAt?: string}[]>({
+    query: `*[_type == "page" && defined(slug.current)]{"slug": slug.current, "updatedAt": _updatedAt}`,
+    tags: ["page"],
+  });
+
   return [
     ...STATIC_ROUTES.map((path) => ({url: `${SITE_URL}${path}`})),
+    ...pages.map((page) => ({url: `${SITE_URL}/${page.slug}`, lastModified: page.updatedAt})),
     ...posts.map((post) => ({
       url: `${SITE_URL}/news/${post.slug}`,
       lastModified: post.publishedAt,

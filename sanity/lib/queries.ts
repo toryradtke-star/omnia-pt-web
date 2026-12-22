@@ -119,3 +119,17 @@ export const blogPostQuery = `*[_type == "blogPost" && slug.current == $slug][0]
 }`
 
 export const blogSlugsQuery = `*[_type == "blogPost" && defined(slug.current)].slug.current`
+
+export const pageQuery = `*[_type == "page" && slug.current == $slug][0]{
+  title,
+  slug,
+  intro,
+  body,
+  ctaLabel,
+  ctaHref,
+  metaTitle,
+  metaDescription,
+  _updatedAt
+}`
+
+export const pageSlugsQuery = `*[_type == "page" && defined(slug.current)].slug.current`
